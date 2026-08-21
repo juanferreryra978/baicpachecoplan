@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PACHECO - Prototipo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- reCAPTCHA script -->
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="#"><img src="https://via.placeholder.com/160x40?text=PACHECO" alt="PACHECO" /></a>
+      </div>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#modelos">Modelos</a></li>
+          <li><a href="#promos">Promociones</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="header-contacts">
+        <a class="whatsapp" href="https://wa.me/541127137039" target="_blank" rel="noopener">WhatsApp: 112713 7039</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-overlay">
+        <h1>Tu próximo vehículo te espera</h1>
+        <p>Modelos 2026 • Financiación a medida • Prueba de manejo</p>
+        <a class="btn-primary" href="#modelos">Ver modelos</a>
+      </div>
+    </section>
+
+    <section id="modelos" class="container section">
+      <h2>Modelos destacados</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="https://picsum.photos/seed/car1/600/360" alt="Modelo A" />
+          <div class="card-body">
+            <h3>Modelo A</h3>
+            <p>Compacto, eficiente y perfecto para la ciudad.</p>
+            <div class="card-actions">
+              <a class="btn-secondary" href="#">Más info</a>
+              <a class="btn-outline" href="#">Ver stock</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://picsum.photos/seed/car2/600/360" alt="Modelo B" />
+          <div class="card-body">
+            <h3>Modelo B</h3>
+            <p>SUV con espacio y tecnología avanzada.</p>
+            <div class="card-actions">
+              <a class="btn-secondary" href="#">Más info</a>
+              <a class="btn-outline" href="#">Ver stock</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://picsum.photos/seed/car3/600/360" alt="Modelo C" />
+          <div class="card-body">
+            <h3>Modelo C</h3>
+            <p>Ideal para la familia, seguridad y confort.</p>
+            <div class="card-actions">
+              <a class="btn-secondary" href="#">Más info</a>
+              <a class="btn-outline" href="#">Ver stock</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="promos" class="container section promo">
+      <h2>Promociones</h2>
+      <p>Consulte planes de financiación, descuentos por pago contado y beneficios exclusivos.</p>
+      <a class="btn-primary" href="#contacto">Consultar</a>
+    </section>
+
+    <section id="servicios" class="container section">
+      <h2>Servicios</h2>
+      <ul class="services-list">
+        <li>Mantenimiento y postventa</li>
+        <li>Financiación y seguros</li>
+        <li>Repuestos y accesorios</li>
+      </ul>
+    </section>
+
+    <section id="contacto" class="container section contact">
+      <h2>Contacto</h2>
+      <p>PACHECO — WhatsApp: <a href="https://wa.me/541127137039" target="_blank" rel="noopener">112713 7039</a></p>
+
+      <!-- iframe oculto para enviar sin navegar fuera -->
+      <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+      <!-- REEMPLAZAR: ACTION_URL, SITE_KEY y API_SECRET por tus valores -->
+      <form id="contactForm" class="contact-form" method="post" action="ACTION_URL_PLACEHOLDER" target="hidden_iframe">
+        <input type="hidden" name="secret" value="API_SECRET_PLACEHOLDER">
+
+        <label>
+          Nombre
+          <input type="text" name="name" id="name" required />
+        </label>
+        <label>
+          Teléfono / WhatsApp
+          <input type="tel" name="phone" id="phone" placeholder="112713 7039" />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" id="email" required />
+        </label>
+        <label>
+          Mensaje
+          <textarea name="message" id="message" rows="4" required></textarea>
+        </label>
+
+        <!-- reCAPTCHA widget: reemplazar SITE_KEY_PLACEHOLDER -->
+        <div class="g-recaptcha" data-sitekey="SITE_KEY_PLACEHOLDER"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="submitBtn">Enviar</button>
+          <button type="reset" class="btn-outline">Limpiar</button>
+        </div>
+        <p class="form-note" id="formNote" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> PACHECO - Prototipo</div>
+      <div class="footer-links">
+        <a href="#">Política de privacidad</a> · <a href="#">Términos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
