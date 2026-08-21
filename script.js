@@ -1,4 +1,4 @@
-// script.js - interactividad y envío del formulario a Google Apps Script Web App via iframe
+// script.js - interactividad y envío del formulario a Google Apps Script Web App via iframe (sin reCAPTCHA)
 
 document.addEventListener('DOMContentLoaded', function(){
   const nav = document.getElementById('mainNav');
@@ -24,17 +24,6 @@ document.addEventListener('DOMContentLoaded', function(){
   form.addEventListener('submit', function(e){
     e.preventDefault();
 
-    // Ensure grecaptcha is available and validated
-    if (typeof grecaptcha === 'undefined') {
-      note.textContent = 'reCAPTCHA no cargó. Recarga la página e intenta de nuevo.';
-      return;
-    }
-    const token = grecaptcha.getResponse();
-    if (!token) {
-      note.textContent = 'Por favor, completa el reCAPTCHA antes de enviar.';
-      return;
-    }
-
     submit.disabled = true;
     note.textContent = 'Enviando tu mensaje...';
 
@@ -45,8 +34,7 @@ document.addEventListener('DOMContentLoaded', function(){
       note.textContent = 'Tu mensaje fue enviado. Si no ves confirmación, revisa la conexión.';
       submit.disabled = false;
       form.reset();
-      if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
-    }, 3000);
+    }, 2500);
   });
 
   // When the iframe loads, assume the request finished
@@ -56,7 +44,6 @@ document.addEventListener('DOMContentLoaded', function(){
       note.textContent = 'Gracias — tu consulta fue recibida.';
       submit.disabled = false;
       form.reset();
-      if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
     });
   }
 });
